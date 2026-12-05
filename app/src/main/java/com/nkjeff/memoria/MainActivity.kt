@@ -97,7 +97,7 @@ class MainActivity : Activity() {
         val array = JSONArray()
         notes.values.forEach { array.put(it) }
         prefs.edit().putString("notes", array.toString()).apply()
-        renderNotes()
+        runOnUiThread { renderNotes() }
     }
 
     private fun renderNotes() {
